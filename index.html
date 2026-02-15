@@ -190,6 +190,34 @@ function gameLoop() {
 }
 
 gameLoop();
+  <script>
+// Assuming you already have your coins array and update loop
+
+// Inside your update() function, after checking coin collection:
+let allCollected = coins.every(c => c.collected);
+
+if (allCollected) {
+    // Show a message on the screen
+    const messageDiv = document.createElement("div");
+    messageDiv.innerText = "🎉 Well Done! You collected all the coins!";
+    messageDiv.style.position = "fixed";
+    messageDiv.style.top = "50%";
+    messageDiv.style.left = "50%";
+    messageDiv.style.transform = "translate(-50%, -50%)";
+    messageDiv.style.fontSize = "40px";
+    messageDiv.style.color = "lime";
+    messageDiv.style.backgroundColor = "rgba(0,0,0,0.8)";
+    messageDiv.style.padding = "20px 40px";
+    messageDiv.style.border = "3px solid white";
+    messageDiv.style.borderRadius = "10px";
+    messageDiv.style.zIndex = "9999";
+    document.body.appendChild(messageDiv);
+
+    // Optional: stop the game loop
+    cancelAnimationFrame(gameLoopId); // if your game loop uses requestAnimationFrame with a variable
+}
+</script>
 </script>
 </body>
 </html>
+
